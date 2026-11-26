@@ -4,7 +4,8 @@
     height: 80px;
     z-index: 1000;
     bottom: 20px;
-    width: 100%;
+    width: 95%;
+    left: 10px;
 }
 
 .button-group {
@@ -16,6 +17,7 @@
 
 .nav-button {
     box-shadow: none !important;
+    border-radius: 3em !important;
 }
 
 .logo-container {

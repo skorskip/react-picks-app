@@ -56,9 +56,14 @@ export const GameDashboard = () => {
             "submit-container show-submit-button" : "submit-container hide-submit-button"
     };
 
+    const noGameMessage = () => {
+        if (filter) return "No games found, clear filters";
+        else return "No Games"
+    }
+
     const noGames = games.length === 0 && (
         <div className="no-games-set secondary-color">
-            No Games
+            {noGameMessage()}
         </div>
     );
 

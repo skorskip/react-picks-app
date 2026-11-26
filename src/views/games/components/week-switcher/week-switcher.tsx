@@ -66,7 +66,7 @@ export const WeekSwitcher = ({ league, filterList }: Props) => {
                     <Icon name="filter" />
                 </div>
                 <select id="filters-select" className="week-filter-select" onChange={e => filterClick(e.target.value)}>
-                    <option value="">All Statuses</option>
+                    <option value="">Clear Filters</option>
                     {
                         filterList?.map(f => (
                             <option key={f.id} value={f.id} selected={filter === f.id}>

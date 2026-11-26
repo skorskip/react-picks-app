@@ -1,33 +1,33 @@
-import React, {useState, useEffect} from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { 
-    selectPicks, 
-    updatePicks, 
-    deletePicks, 
-    selectGamesPicks, 
-    selectTeams, 
-    selectUserPickData,
-    selectGamesNotComplete,
-    deleteWeek
-} from '../../../../controller/week/weekSlice';
-import { GameLoader } from '../../../../components/game-loader/game-loader';
-import { NAV_DONE_BUTTON, NAV_EDIT_BUTTON } from '../../../../configs/topics';
-import { status } from '../../../../configs/status';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 import { Icon } from 'semantic-ui-react';
-import { selectUser } from '../../../../controller/user/userSlice';
-import { RootState } from '../../../../store';
-import { PickSelected } from '../../../../model/pickSelected/pickSelected';
-import { Pick } from '../../../../model/week/pick';
-import { PickRequest } from '../../../../model/postRequests/pickRequest';
-import { clear, subscribe } from '../../../../controller/pubSub/pubSubSlice';
+import { ButtonType, PickButton } from '../../../../common/PickButton/PickButton';
 import { GameCard } from '../../../../components/game-card/game-card';
+import { GameLoader } from '../../../../components/game-loader/game-loader';
 import { UsersPickData } from '../../../../components/users-pick-data/users-pick-data';
+import { status } from '../../../../configs/status';
+import { NAV_DONE_BUTTON, NAV_EDIT_BUTTON } from '../../../../configs/topics';
+import { selectLeague } from '../../../../controller/league/leagueSlice';
+import { clear, subscribe } from '../../../../controller/pubSub/pubSubSlice';
+import { selectUser } from '../../../../controller/user/userSlice';
+import {
+    deletePicks,
+    deleteWeek,
+    selectGamesNotComplete,
+    selectGamesPicks,
+    selectPicks,
+    selectTeams,
+    selectUserPickData,
+    updatePicks
+} from '../../../../controller/week/weekSlice';
+import { PickSelected } from '../../../../model/pickSelected/pickSelected';
+import { PickRequest } from '../../../../model/postRequests/pickRequest';
+import { Pick } from '../../../../model/week/pick';
+import { RootState } from '../../../../store';
+import { toInt } from '../../../../utils/tools';
 import { GameSubmitTime } from '../../components/game-submit-time/game-submit-time';
 import './picks-dashboard.css';
-import { ButtonType, PickButton } from '../../../../common/PickButton/PickButton';
-import { selectLeague } from '../../../../controller/league/leagueSlice';
-import { useLocation } from 'react-router-dom';
-import { toInt } from '../../../../utils/tools';
 
 export const PicksDashboard = () => {
 
@@ -109,6 +109,11 @@ export const PicksDashboard = () => {
         return (isRemoved) ? "remove" : "game-card base-background tiertary-color"
     }
 
+    const noPicksMessage = () => {
+        if (filter) return "No picks found, clear filters";
+        else return "No picks made"
+    }
+
     const deleteWeekDialog = () => {
         let dialogConfirm = window.confirm("Are you sure you want to drop this week's picks? (This is your only mulligan and cannot be undone)");
         if(dialogConfirm) {
@@ -143,7 +148,7 @@ export const PicksDashboard = () => {
 
     const noPicks = (!games.length) && (
         <div className="no-picks-set secondary-color">
-            <div className="no-picks-set-content">No picks made</div>
+            <div className="no-picks-set-content">{noPicksMessage()}</div>
             <br></br>
             <div className="secondary-color empty-icon">
                 <Icon name='hand point left'/>
